@@ -1,11 +1,10 @@
-<img src="preview.png" align="left" width="120" alt="Auto Portal on Death">
-
-# Auto Portal on Death
+<h1>
+  <img src="preview.png" width="72" align="middle" alt="Auto Portal on Death icon">
+  Auto Portal on Death
+</h1>
 
 A Necesse mod that opens a portal at the spot where you died.<br>
-**[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3797102581)** · Java · Gradle · Necesse 1.4.0
-
-<br clear="left">
+**[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3797102581)** · Java · Gradle
 
 ## Overview
 
@@ -43,8 +42,6 @@ public class AutoPortalDeathPatch {
 }
 ```
 
-Because the mod calls into vanilla code instead of copying it, maintenance stays low. After the 1.4.0 update I checked the patched method and every API the mod calls against the decompiled game source, and none of them had changed.
-
 ## Installation
 
 Subscribe on the [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3797102581) and Steam downloads the mod for you. Enable it in Necesse's mod list if it is not already enabled, then load your world.
@@ -62,11 +59,17 @@ The build compiles against the game's own `Necesse.jar` and `lib` folder, so you
    ```
 
    The mod jar is written to `build/jar/Auto Portal.jar`.
-3. Optionally run the `runClient` task (or `runDevClient` for dev mode) the same way to start the game with the freshly built mod loaded from `build/jar`.
+3. To test the built mod without being subscribed to it on Steam, and to publish or update it, add a launch option to Necesse in Steam that points at the build output:
+
+   ```
+   -mod G:\path\to\AutoPortal\build\jar
+   ```
+
+   When the game is started with that option, the in-game mod browser lets you upload the mod as a new Workshop item or update the existing one.
 
 ## Tech stack
 
 - Java, compiled at source and target level 1.8
-- Gradle build with tasks to generate the mod info file, build the jar and launch the game with the mod
+- Gradle build (wrapper included) that generates the mod info file and packages the mod jar
 - Necesse modding API with ByteBuddy method advice
-- Mod ID `thealmightylootius.autoportal`, version 1.0.1, built for Necesse 1.4.0
+- Mod ID `thealmightylootius.autoportal`
